@@ -18,7 +18,7 @@ Ingredient.belongsToMany(Recipe, { through: RecipeIngredient, foreignKey: "ingre
 User.hasMany(ShoppingList, { foreignKey: { name: "ownerId", allowNull: false }, onDelete: "CASCADE" });
 ShoppingList.belongsTo(User, { as: "owner", foreignKey: "ownerId" });
 
-ShoppingList.hasMany(ShoppingListItem, { foreignKey: { name: "shoppingListId", allowNull: false }, onDelete: "CASCADE" });
+ShoppingList.hasMany(ShoppingListItem, { as: "items", foreignKey: { name: "shoppingListId", allowNull: false }, onDelete: "CASCADE" });
 ShoppingListItem.belongsTo(ShoppingList, { foreignKey: "shoppingListId" });
 
 // on peut pas supprimer un ingredient qui est dans une liste (RESTRICT)
