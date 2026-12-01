@@ -3,8 +3,8 @@ import User from "../models/user.js";
 
 // on lit le token dans le header authorization
 export default async function checkAuth(req, res, next) {
-    const token = req.headers.authorization;
-    if (!token) return res.sendStatus(401);
+    const [type, token] = req.headers.authorization?.split(" ") ?? [];
+    if (type !== "Bearer" || !token) return res.sendStatus(401);
 
     let payload;
     try {
