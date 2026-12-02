@@ -21,7 +21,7 @@ export function listOptions(query, { sortable, searchable, defaultSort }) {
         ? { [searchable]: { [Op.iLike]: `%${search}%` } }
         : {};
 
-    return { page, itemsPerPage, order, where, offset: page * itemsPerPage, limit: itemsPerPage };
+    return { page, itemsPerPage, order, where, offset: (page - 1) * itemsPerPage, limit: itemsPerPage };
 }
 
 // Format de réponse paginée commun à toutes les routes de liste
