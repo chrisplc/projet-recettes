@@ -44,7 +44,7 @@ async function addToList(list, ingredientId, quantity) {
         where: { shoppingListId: list.id, ingredientId },
         defaults: { quantity },
     });
-    if (!created) await item.update({ quantity, checked: false });
+    if (!created) await item.update({ quantity: item.quantity + quantity, checked: false });
 }
 
 // GET /api/shopping-lists (all=true pour les admins)
