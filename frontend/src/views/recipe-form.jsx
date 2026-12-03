@@ -52,7 +52,7 @@ export default function RecipeForm({ recipe, onClose, onSaved }) {
       ...values,
       ingredients: values.ingredients
         .filter((line) => line.ingredientId)
-        .map((line) => ({ ingredientId: line.ingredientId, quantity: line.quantity })),
+        .map((line) => ({ ingredientId: line.ingredientId, quantity: Number(line.quantity) })),
     }
     const { status, data } = await request(recipe ? `/recipes/${recipe.id}` : "/recipes", {
       method: recipe ? "PATCH" : "POST",
