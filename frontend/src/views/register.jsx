@@ -23,7 +23,7 @@ export default function Register({ onRegistered }) {
         body: { email, password },
       })
       if (status === 201) return onRegistered(data)
-      if (status === 422) return setErrors(data)
+      if (status === 409 || status === 422) return setErrors(data)
       setErrors({ form: ["Une erreur est survenue, réessaie."] })
     } catch {
       setErrors({ form: ["Serveur injoignable."] })
