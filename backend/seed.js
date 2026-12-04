@@ -9,6 +9,15 @@ const ingredients = [
     ["Sel", "g"], ["Poivre", "g"], ["Huile d'olive", "ml"], ["Tomate", "pièce"], ["Oignon", "pièce"],
     ["Ail", "gousse"], ["Pâtes", "g"], ["Riz", "g"], ["Poulet", "g"], ["Crème fraîche", "ml"],
     ["Fromage râpé", "g"], ["Chocolat noir", "g"], ["Levure chimique", "g"], ["Carotte", "pièce"], ["Pomme de terre", "pièce"],
+    ["Haricots blancs secs", "g"], ["Haricots rouges secs", "g"], ["Lentilles", "g"], ["Pois chiches", "g"], ["Mloukhia en poudre", "g"],
+    ["Bœuf", "g"], ["Agneau", "g"], ["Poisson blanc", "g"], ["Poisson séché (guedj)", "g"], ["Thon à l'huile", "g"],
+    ["Concentré de tomate", "g"], ["Pâte d'arachide", "g"], ["Huile végétale", "ml"], ["Huile de palme", "ml"], ["Harissa", "g"],
+    ["Cumin", "g"], ["Paprika", "g"], ["Cannelle", "g"], ["Gingembre en poudre", "g"], ["Carvi", "g"],
+    ["Laurier", "feuille"], ["Coriandre fraîche", "g"], ["Persil", "g"], ["Menthe fraîche", "g"], ["Piment", "pièce"],
+    ["Bouillon cube", "pièce"], ["Navet", "pièce"], ["Chou", "pièce"], ["Aubergine", "pièce"], ["Patate douce", "pièce"],
+    ["Manioc", "g"], ["Gombo", "g"], ["Riz brisé", "g"], ["Nouilles rechta", "g"], ["Levure boulangère", "g"],
+    ["Olives noires", "g"], ["Citron", "pièce"], ["Fleurs d'hibiscus séchées", "g"], ["Sucre vanillé", "g"], ["Eau de fleur d'oranger", "ml"],
+    ["Pruneaux", "g"], ["Amandes", "g"], ["Miel", "g"], ["Graines de sésame", "g"],
 ];
 
 const [admin, created] = await User.findOrCreate({
