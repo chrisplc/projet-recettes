@@ -74,7 +74,7 @@ export default function DataTable({
     setSort((current) => (current === key ? `-${key}` : key))
   }
 
-  const pageCount = result ? Math.max(1, Math.floor(result.total / result.itemsPerPage)) : 1
+  const pageCount = result ? Math.max(1, Math.ceil(result.total / result.itemsPerPage)) : 1
   const isEmpty = !error && result?.items.length === 0
   const emptyText = debouncedSearch ? `Aucun résultat pour « ${debouncedSearch} ».` : empty.text
 
