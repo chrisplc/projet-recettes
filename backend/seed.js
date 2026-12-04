@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { connection, Ingredient, Recipe, User } from "./models/index.js";
 
 // donnees de test : un admin et des ingredients, on peut le relancer sans risque
@@ -32,31 +33,53 @@ for (const [name, unit] of ingredients) {
 }
 console.log(`${ingredients.length} ingrédients en base`);
 
-// recettes d'exemple avec des photos unsplash
-const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
+const unsplash = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
+const commons = (file) => {
+    const name = file.replaceAll(" ", "_");
+    const hash = createHash("md5").update(name).digest("hex");
+    const encoded = encodeURIComponent(name);
+    return `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encoded}/960px-${encoded}`;
+};
+
 const recipes = [
     {
-        title: "Pancakes moelleux",
-        description: "Le petit-déjeuner du dimanche, prêt en 20 minutes.",
-        imageUrl: photo("photo-1567620905732-2d1ec7ab7445"),
-        steps: "Mélanger la farine, le sucre et la levure.\nAjouter les œufs puis le lait petit à petit.\nLaisser reposer 10 minutes.\nCuire à la poêle beurrée, 1 minute par face.",
-        lines: [["Farine", 250], ["Sucre", 30], ["Levure chimique", 10], ["Œuf", 2], ["Lait", 300], ["Beurre", 20]],
+        title: "Loubia",
+        description: "Haricots blancs mijotés dans une sauce tomate au cumin. Le plat d'hiver qu'on sauce avec du pain.",
+        imageUrl: unsplash("photo-1715216795372-96f10d70f87d"),
+        steps: "Faire tremper les haricots une nuit dans l'eau froide, puis les égoutter.\nDans une cocotte, faire revenir l'oignon haché dans l'huile d'olive 5 minutes.\nAjouter l'ail écrasé, le cumin, le paprika, les tomates râpées et le concentré de tomate. Cuire 5 minutes.\nAjouter les haricots, le laurier, le sel et le poivre, puis couvrir d'eau à hauteur.\nLaisser mijoter à couvert 1 h 30 à feu doux, jusqu'à ce que les haricots soient fondants et la sauce épaisse.\nParsemer de coriandre et servir avec du pain.",
+        lines: [["Haricots blancs secs", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 2], ["Concentré de tomate", 30], ["Huile d'olive", 40], ["Cumin", 5], ["Paprika", 5], ["Laurier", 2], ["Sel", 6], ["Poivre", 2], ["Coriandre fraîche", 15]],
     },
     {
-        title: "Pizza tomate et fromage",
-        description: "Une pâte maison, une sauce tomate simple et beaucoup de fromage.",
-        imageUrl: photo("photo-1565299624946-b28f40a0ae38"),
-        steps: "Préparer la pâte avec la farine, l'huile et un peu de sel.\nÉtaler la pâte.\nAjouter les tomates écrasées et le fromage.\nCuire 12 minutes à 250 °C.",
-        lines: [["Farine", 300], ["Huile d'olive", 30], ["Sel", 5], ["Tomate", 3], ["Fromage râpé", 150]],
+        title: "Laâdès",
+        description: "Lentilles mijotées avec carotte et pomme de terre, relevées au cumin. Simple, nourrissant et pas cher.",
+        imageUrl: unsplash("photo-1552298013-de2af4b94854"),
+        steps: "Rincer les lentilles à l'eau froide.\nDans une marmite, faire revenir l'oignon haché dans l'huile d'olive 5 minutes.\nAjouter l'ail écrasé, le cumin, le paprika, le concentré de tomate et la tomate râpée. Cuire 3 minutes.\nAjouter les lentilles, la carotte et la pomme de terre coupées en dés, le laurier, le sel et le poivre.\nCouvrir de 1,2 l d'eau et laisser mijoter 40 minutes à feu doux, jusqu'à ce que les lentilles soient tendres.\nServir chaud avec un filet d'huile d'olive, la coriandre ciselée et du pain.",
+        lines: [["Lentilles", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 1], ["Concentré de tomate", 20], ["Carotte", 1], ["Pomme de terre", 1], ["Huile d'olive", 30], ["Cumin", 5], ["Paprika", 5], ["Laurier", 1], ["Sel", 6], ["Poivre", 2], ["Coriandre fraîche", 10]],
     },
     {
-        title: "Bowl de légumes",
-        description: "Frais, coloré et prêt en un quart d'heure.",
-        imageUrl: photo("photo-1512621776951-a57141f2eefd"),
-        steps: "Cuire le riz.\nRâper les carottes et couper les tomates.\nAssembler dans un bol avec un filet d'huile d'olive.",
-        lines: [["Riz", 150], ["Carotte", 2], ["Tomate", 2], ["Huile d'olive", 15]],
+        title: "Mloukhia",
+        description: "Bœuf mijoté dans une sauce de corète noire et fondante, cuite des heures à feu très doux.",
+        imageUrl: commons("ملوخية تونسية.JPG"),
+        steps: "Dans une grande marmite, délayer la poudre de mloukhia dans l'huile d'olive jusqu'à obtenir une pâte lisse.\nAjouter 2 l d'eau tiède petit à petit en fouettant, puis le laurier. Cuire 1 heure à feu doux en remuant souvent pour que ça n'attache pas.\nPendant ce temps, faire dorer le bœuf coupé en gros cubes avec l'ail écrasé, le carvi, la harissa, le sel et le poivre.\nAjouter la viande dans la mloukhia et poursuivre 3 heures à feu très doux en remuant régulièrement. Rajouter un peu d'eau si la sauce devient trop épaisse.\nLa mloukhia est prête quand l'huile remonte à la surface et que la sauce est bien noire.\nServir chaud avec du pain.",
+        lines: [["Mloukhia en poudre", 100], ["Huile d'olive", 250], ["Bœuf", 800], ["Ail", 6], ["Laurier", 2], ["Carvi", 5], ["Harissa", 15], ["Sel", 8], ["Poivre", 2]],
+    },
+    {
+        title: "Fricassé",
+        description: "Petits pains frits garnis de thon, pomme de terre, œuf dur, olives et harissa. Le casse-croûte tunisien, pour 16 pièces.",
+        imageUrl: commons("Le fricassé.JPG"),
+        steps: "Mélanger la farine, la levure, le sucre et le sel. Ajouter 1 œuf, l'huile d'olive et environ 250 ml d'eau tiède, puis pétrir 10 minutes jusqu'à obtenir une pâte souple.\nCouvrir et laisser lever 1 heure dans un endroit tiède.\nDiviser la pâte en 16 boules, les façonner en petits pains allongés et laisser lever encore 30 minutes sur un plan fariné.\nPendant ce temps, cuire les pommes de terre à l'eau et faire durcir 2 œufs, puis couper le tout en petits dés.\nFrire les petits pains dans l'huile à 170 °C, 1 à 2 minutes par face, jusqu'à ce qu'ils soient bien dorés. Égoutter sur du papier absorbant.\nOuvrir chaque pain sur le côté, tartiner de harissa, garnir de pomme de terre, de thon émietté, d'œuf dur et d'olives, puis ajouter un filet de citron.",
+        lines: [["Farine", 500], ["Levure boulangère", 10], ["Sucre", 5], ["Sel", 8], ["Œuf", 3], ["Huile d'olive", 30], ["Huile végétale", 1000], ["Pomme de terre", 2], ["Thon à l'huile", 200], ["Olives noires", 60], ["Harissa", 30], ["Citron", 1]],
+    },
+    {
+        title: "Rechta",
+        description: "Nouilles fraîches cuites à la vapeur, nappées d'une sauce blanche au poulet, navets et pois chiches, parfumée à la cannelle.",
+        imageUrl: commons("20161201 211344 rechta.jpg"),
+        steps: "La veille, faire tremper les pois chiches dans l'eau froide.\nDans une marmite, faire revenir le poulet en morceaux et l'oignon râpé dans l'huile et le beurre, avec le sel, le poivre et la cannelle.\nAjouter les pois chiches égouttés, couvrir de 2 l d'eau et cuire 40 minutes.\nAjouter les navets coupés en quartiers et poursuivre 20 minutes.\nPendant ce temps, huiler la rechta et la cuire à la vapeur au-dessus du bouillon, 3 fois 10 minutes, en l'arrosant d'une louche de bouillon et en l'aérant entre chaque passage.\nServir la rechta dans un grand plat, arrosée de sauce, avec le poulet, les navets, les pois chiches et une pincée de cannelle.",
+        lines: [["Nouilles rechta", 500], ["Poulet", 1000], ["Pois chiches", 150], ["Navet", 3], ["Oignon", 1], ["Beurre", 30], ["Huile d'olive", 30], ["Cannelle", 5], ["Sel", 8], ["Poivre", 3]],
     },
 ];
+
+await Recipe.destroy({ where: { authorId: admin.id, title: ["Pancakes moelleux", "Pizza tomate et fromage", "Bowl de légumes"] } });
 
 for (const { lines, ...data } of recipes) {
     const [recipe, recipeCreated] = await Recipe.findOrCreate({
