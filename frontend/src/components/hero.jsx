@@ -35,7 +35,7 @@ export default function Hero({ user, primary, preview }) {
           </span>
           <span className="tracking-tight">
             <span className="sm:hidden">Quantités additionnées</span>
-            <span className="max-sm:hidden">Les quantités en double s'additionent</span>
+            <span className="max-sm:hidden">Les quantités en double s'additionnent</span>
           </span>
           <ArrowRight size={14} className="text-muted-foreground group-hover:text-brand" />
         </motion.a>
