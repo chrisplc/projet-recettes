@@ -47,7 +47,7 @@ const recipes = [
         description: "Haricots blancs mijotés dans une sauce tomate au cumin. Le plat d'hiver qu'on sauce avec du pain.",
         imageUrl: unsplash("photo-1715216795372-96f10d70f87d"),
         steps: "Faire tremper les haricots une nuit dans l'eau froide, puis les égoutter.\nDans une cocotte, faire revenir l'oignon haché dans l'huile d'olive 5 minutes.\nAjouter l'ail écrasé, le cumin, le paprika, les tomates râpées et le concentré de tomate. Cuire 5 minutes.\nAjouter les haricots, le laurier, le sel et le poivre, puis couvrir d'eau à hauteur.\nLaisser mijoter à couvert 1 h 30 à feu doux, jusqu'à ce que les haricots soient fondants et la sauce épaisse.\nParsemer de coriandre et servir avec du pain.",
-        lines: [["Haricots blancs secs", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 2], ["Concentré de tomate", 30], ["Huile d'olive", 40], ["Cumin", 5], ["Paprika", 5], ["Laurier", 2], ["Sel", 6], ["Poivre", 2], ["Coriandre fraiche", 15]],
+        lines: [["Haricots blancs secs", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 2], ["Concentré de tomate", 30], ["Huile d'olive", 40], ["Cumin", 5], ["Paprika", 5], ["Laurier", 2], ["Sel", 6], ["Poivre", 2], ["Coriandre fraîche", 15]],
     },
     {
         title: "Laâdès",
