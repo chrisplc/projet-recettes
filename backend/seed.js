@@ -47,7 +47,7 @@ const recipes = [
         description: "Haricots blancs mijotés dans une sauce tomate au cumin. Le plat d'hiver qu'on sauce avec du pain.",
         imageUrl: unsplash("photo-1715216795372-96f10d70f87d"),
         steps: "Faire tremper les haricots une nuit dans l'eau froide, puis les égoutter.\nDans une cocotte, faire revenir l'oignon haché dans l'huile d'olive 5 minutes.\nAjouter l'ail écrasé, le cumin, le paprika, les tomates râpées et le concentré de tomate. Cuire 5 minutes.\nAjouter les haricots, le laurier, le sel et le poivre, puis couvrir d'eau à hauteur.\nLaisser mijoter à couvert 1 h 30 à feu doux, jusqu'à ce que les haricots soient fondants et la sauce épaisse.\nParsemer de coriandre et servir avec du pain.",
-        lines: [["Haricots blancs secs", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 2], ["Concentré de tomate", 30], ["Huile d'olive", 40], ["Cumin", 5], ["Paprika", 5], ["Laurier", 2], ["Sel", 6], ["Poivre", 2], ["Coriandre fraîche", 15]],
+        lines: [["Haricots blancs secs", 400], ["Oignon", 1], ["Ail", 3], ["Tomate", 2], ["Concentré de tomate", 30], ["Huile d'olive", 40], ["Cumin", 5], ["Paprika", 5], ["Laurier", 2], ["Sel", 6], ["Poivre", 2], ["Coriandre fraiche", 15]],
     },
     {
         title: "Laâdès",
@@ -76,6 +76,41 @@ const recipes = [
         imageUrl: commons("20161201 211344 rechta.jpg"),
         steps: "La veille, faire tremper les pois chiches dans l'eau froide.\nDans une marmite, faire revenir le poulet en morceaux et l'oignon râpé dans l'huile et le beurre, avec le sel, le poivre et la cannelle.\nAjouter les pois chiches égouttés, couvrir de 2 l d'eau et cuire 40 minutes.\nAjouter les navets coupés en quartiers et poursuivre 20 minutes.\nPendant ce temps, huiler la rechta et la cuire à la vapeur au-dessus du bouillon, 3 fois 10 minutes, en l'arrosant d'une louche de bouillon et en l'aérant entre chaque passage.\nServir la rechta dans un grand plat, arrosée de sauce, avec le poulet, les navets, les pois chiches et une pincée de cannelle.",
         lines: [["Nouilles rechta", 500], ["Poulet", 1000], ["Pois chiches", 150], ["Navet", 3], ["Oignon", 1], ["Beurre", 30], ["Huile d'olive", 30], ["Cannelle", 5], ["Sel", 8], ["Poivre", 3]],
+    },
+    {
+        title: "Mafé",
+        description: "Bœuf mijoté dans une sauce onctueuse à la pâte d'arachide et à la tomate, servi avec du riz blanc.",
+        imageUrl: unsplash("photo-1720949579179-b4d04403f548"),
+        steps: "Faire dorer la viande coupée en cubes dans l'huile chaude, puis ajouter les oignons émincés et l'ail écrasé. Cuire 5 minutes.\nAjouter les tomates coupées et le concentré de tomate, puis cuire 10 minutes en remuant.\nDélayer la pâte d'arachide dans 1 l d'eau chaude et verser dans la marmite avec les bouillons émiettés, le laurier et le piment entier.\nLaisser mijoter 45 minutes à feu doux en remuant souvent, car la sauce attache vite.\nAjouter les carottes et la patate douce en gros morceaux, puis cuire encore 30 minutes, jusqu'à ce que l'huile remonte à la surface.\nPendant ce temps, cuire le riz. Retirer le piment, rectifier le sel et servir.",
+        lines: [["Bœuf", 800], ["Pâte d'arachide", 250], ["Concentré de tomate", 70], ["Tomate", 2], ["Oignon", 2], ["Ail", 3], ["Carotte", 2], ["Patate douce", 1], ["Piment", 1], ["Bouillon cube", 2], ["Laurier", 1], ["Huile végétale", 40], ["Riz", 400], ["Sel", 5], ["Poivre", 2]],
+    },
+    {
+        title: "Thiéboudienne (tieb)",
+        description: "Le plat national du Sénégal. Du riz cuit dans un bouillon à la tomate, avec du poisson farci et plein de légumes.",
+        imageUrl: commons("Assiette de Thiéboudiène.jpg"),
+        steps: "Piler le persil avec 2 gousses d'ail, un piment, du sel et du poivre pour faire le roff. Entailler le poisson et glisser le roff dans les entailles.\nFaire frire le poisson dans l'huile chaude 3 minutes par face, puis le réserver.\nDans la même huile, faire revenir les oignons émincés et le reste de l'ail 5 minutes. Ajouter le concentré de tomate dilué dans un peu d'eau et cuire 10 minutes en remuant.\nVerser 2,5 l d'eau, ajouter le guedj, les bouillons et le second piment, puis porter à ébullition.\nAjouter les légumes en gros morceaux en commençant par les plus longs à cuire (manioc, chou, carottes, navet), puis l'aubergine, la patate douce, les gombos et le poisson. Cuire 30 à 40 minutes en retirant chaque élément dès qu'il est cuit.\nLaver le riz plusieurs fois. Garder un bol de sauce, puis verser le riz dans le bouillon restant, qui doit juste le couvrir. Cuire à couvert 25 à 30 minutes à feu doux.\nServir le riz dans un grand plat avec le poisson et les légumes par-dessus, le citron et le bol de sauce à côté.",
+        lines: [["Poisson blanc", 1000], ["Riz brisé", 600], ["Concentré de tomate", 140], ["Oignon", 2], ["Ail", 4], ["Persil", 30], ["Piment", 2], ["Poisson séché (guedj)", 30], ["Bouillon cube", 2], ["Carotte", 2], ["Chou", 0.5], ["Manioc", 300], ["Navet", 1], ["Aubergine", 1], ["Patate douce", 1], ["Gombo", 100], ["Huile végétale", 150], ["Citron", 1], ["Sel", 5], ["Poivre", 3]],
+    },
+    {
+        title: "Madessu",
+        description: "Haricots rouges mijotés à l'huile de palme avec oignon et tomate, comme à Kinshasa. Avec du riz ou de la chikwangue.",
+        imageUrl: unsplash("photo-1602873520153-ec56ca3c205b"),
+        steps: "Faire tremper les haricots une nuit dans l'eau froide, puis les égoutter.\nLes cuire dans une grande casserole d'eau non salée 1 h à 1 h 30, jusqu'à ce qu'ils soient tendres. Garder 500 ml d'eau de cuisson.\nDans une marmite, chauffer l'huile de palme et faire revenir les oignons émincés et l'ail 5 minutes.\nAjouter les tomates coupées et le concentré de tomate, puis cuire 10 minutes.\nAjouter les haricots, l'eau de cuisson gardée, le bouillon émietté, le piment entier, le sel et le poivre.\nLaisser mijoter 20 minutes en écrasant une partie des haricots pour épaissir la sauce, puis servir avec le riz.",
+        lines: [["Haricots rouges secs", 500], ["Huile de palme", 100], ["Oignon", 2], ["Ail", 2], ["Tomate", 3], ["Concentré de tomate", 30], ["Bouillon cube", 1], ["Piment", 1], ["Riz", 400], ["Sel", 5], ["Poivre", 2]],
+    },
+    {
+        title: "Bissap",
+        description: "Boisson glacée aux fleurs d'hibiscus, à la menthe et à la fleur d'oranger. Pour 2 litres, à préparer la veille.",
+        imageUrl: unsplash("photo-1563636680-28d36aeb83a4"),
+        steps: "Rincer rapidement les fleurs d'hibiscus à l'eau froide.\nPorter 2 l d'eau à ébullition, couper le feu, puis ajouter les fleurs et la menthe. Laisser infuser 20 minutes.\nFiltrer en pressant bien les fleurs.\nAjouter le sucre, le sucre vanillé et l'eau de fleur d'oranger, puis remuer jusqu'à ce que le sucre soit dissous.\nMettre au frais au moins 4 heures et servir bien glacé.",
+        lines: [["Fleurs d'hibiscus séchées", 100], ["Menthe fraîche", 15], ["Sucre", 200], ["Sucre vanillé", 15], ["Eau de fleur d'oranger", 15]],
+    },
+    {
+        title: "Tajine aux pruneaux",
+        description: "Agneau fondant aux pruneaux, au miel et à la cannelle, avec des amandes grillées. Le sucré-salé des grandes occasions.",
+        imageUrl: unsplash("photo-1643019237176-8ae0859f1123"),
+        steps: "Dans un tajine ou une cocotte, faire dorer l'agneau en morceaux dans l'huile et le beurre avec les oignons émincés.\nAjouter le gingembre, la moitié de la cannelle, le sel, le poivre et la coriandre, puis 500 ml d'eau. Couvrir et laisser mijoter 1 h 30 à feu doux.\nFaire tremper les pruneaux 15 minutes dans de l'eau chaude, puis les égoutter.\nLes cuire 15 minutes dans une petite casserole avec une louche de sauce, le miel, le reste de cannelle et l'eau de fleur d'oranger.\nFaire griller les amandes et les graines de sésame à sec dans une poêle.\nAjouter les pruneaux à la viande, laisser réduire la sauce 10 minutes, puis parsemer d'amandes et de sésame. Servir avec du pain.",
+        lines: [["Agneau", 1000], ["Pruneaux", 250], ["Oignon", 2], ["Beurre", 30], ["Huile d'olive", 30], ["Gingembre en poudre", 5], ["Cannelle", 5], ["Miel", 40], ["Eau de fleur d'oranger", 10], ["Amandes", 80], ["Graines de sésame", 10], ["Coriandre fraîche", 10], ["Sel", 8], ["Poivre", 2]],
     },
 ];
 
