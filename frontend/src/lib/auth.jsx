@@ -72,7 +72,6 @@ export function AuthProvider({ children }) {
   )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components -- le hook va avec son provider
 export function useAuth() {
   return useContext(AuthContext)
 }
