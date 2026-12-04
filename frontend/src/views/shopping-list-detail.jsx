@@ -74,7 +74,8 @@ export default function ShoppingListDetail({ id }) {
   const total = list.items.length
   // pourcentage d'articles cochés
   const progress = total ? Math.round((done / total) * 100) : 0
-  const items = list.items
+  // les articles cochés vont en bas
+  const items = [...list.items].sort((a, b) => Number(a.checked) - Number(b.checked))
   const toggle = (item, checked = !item.checked) => write(`/shopping-lists/${id}/items/${item.id}`, "PATCH", { checked })
 
   return (
